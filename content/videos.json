@@ -3,7 +3,7 @@
     "One entry per video on the site. Videos stay on Vimeo, YouTube or Instagram; the page shows your local poster and loads the platform's player only when someone presses play.",
     "group: video (BTS & EPK Video grid), social (Social cuts row in the same section) or hosting (Hosting grid).",
     "placeholder: true entries are never shown. Replace the PLACEHOLDER values and delete the placeholder line to publish one. A grid with no real entries is left off the page entirely.",
-    "url: a Vimeo, YouTube or Instagram link. poster: a still you supply, relative to photos/ (e.g. video/alienist-epk.jpg).",
+    "url: a Vimeo, YouTube, Instagram or Google Drive link (Drive files must be shared as \"anyone with the link\"). poster: a still you supply, relative to photos/ (e.g. video/alienist-epk.jpg).",
     "format: 16:9 (default for Vimeo and YouTube), 9:16, 4:5 or 1:1. posted: optional YYYY-MM-DD, only used to sort newest first; never shown.",
     "credit: optional line under the tile; if left out, the role, show and network are shown instead."
   ],
@@ -112,6 +112,16 @@
       "format": "4:5",
       "posted": "2021-08-09",
       "credit": "TBS social, Miracle Workers. Includes on-set BTS footage shot by Jesse Giddings. Edit by TBS."
+    },
+    {
+      "group": "hosting",
+      "title": "Hosting reel",
+      "show": "",
+      "network": "",
+      "role": "Host",
+      "url": "https://drive.google.com/file/d/1e8HUsyEPHAdSuKaUsmFAu2YaK1J4utJU/view",
+      "poster": "video/hosting-reel.jpg",
+      "format": "16:9"
     },
     {
       "group": "hosting",

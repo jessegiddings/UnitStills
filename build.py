@@ -126,7 +126,7 @@ def tile(meta, group, alt, caption=""):
 # site.js then swaps in the official player inside the lightbox.
 
 PLATFORM_NAMES = {"instagram": "Instagram", "youtube": "YouTube", "vimeo": "Vimeo",
-                  "facebook": "Facebook", "x": "X"}
+                  "drive": "Google Drive", "facebook": "Facebook", "x": "X"}
 FORMATS = {"9:16": "9 / 16", "4:5": "4 / 5", "1:1": "1 / 1", "16:9": "16 / 9"}
 
 
@@ -136,7 +136,7 @@ def clip_source(url, platform=None):
     host = re.sub(r"^www\.|^m\.|^player\.", "", re.match(r"https?://([^/]+)", url).group(1).lower())
     platform = platform or {
         "instagram.com": "instagram", "youtube.com": "youtube", "youtu.be": "youtube",
-        "vimeo.com": "vimeo", "facebook.com": "facebook", "fb.watch": "facebook",
+        "vimeo.com": "vimeo", "drive.google.com": "drive", "facebook.com": "facebook", "fb.watch": "facebook",
         "x.com": "x", "twitter.com": "x",
     }.get(host)
     if platform == "instagram":
@@ -159,6 +159,12 @@ def clip_source(url, platform=None):
             raise SystemExit(f"Can't read Vimeo video id from {url}")
         h = m.group(2) or (re.search(r"[?&]h=([0-9a-f]+)", url) or [None, None])[1]
         return platform, url, m.group(1) + (f"?h={h}" if h else ""), "16:9"
+    if platform == "drive":
+        # A file shared as "anyone with the link"; Drive's own preview player plays it.
+        m = re.search(r"/file/d/([\w-]+)", url) or re.search(r"[?&]id=([\w-]+)", url)
+        if not m:
+            raise SystemExit(f"Can't read Google Drive file id from {url}")
+        return platform, f"https://drive.google.com/file/d/{m.group(1)}/view", m.group(1), "16:9"
     if platform in ("facebook", "x"):
         return platform, url.split("?")[0] if platform == "x" else url, "", \
             "9:16" if "/reel" in url else "16:9"

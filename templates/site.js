@@ -63,6 +63,18 @@ const embedders = {
     return loaded;
   },
 
+  drive(slot, clip) {
+    // Drive's preview player; it doesn't autoplay, so the viewer presses play inside it.
+    const f = document.createElement("iframe");
+    f.src = `https://drive.google.com/file/d/${encodeURIComponent(clip.embedId)}/preview`;
+    f.title = clip.caption;
+    f.allow = "autoplay; fullscreen";
+    f.allowFullscreen = true;
+    const loaded = new Promise((resolve) => f.addEventListener("load", resolve, { once: true }));
+    slot.append(f);
+    return loaded;
+  },
+
   facebook(slot, clip) {
     if (!document.getElementById("fb-root")) {
       const root = document.createElement("div");
