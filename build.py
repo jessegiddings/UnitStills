@@ -113,24 +113,6 @@ def card(folder, files, title, sub, alt, captions=None, alts=None, cover_class="
     return f'<li>{"".join(links)}</li>'
 
 
-def stills_tile(folder, files, title, sub, alt, ar="4 / 5"):
-    """A cover tile in the clip grid that opens the production's photos in the lightbox."""
-    links = []
-    n = len(files)
-    for i, f in enumerate(files):
-        meta = render_image(folder, f)
-        attrs = lightbox_attrs(meta, folder, alt, join(title, sub))
-        if i == 0:
-            cover = img_tag(meta, "", "(max-width: 640px) 100vw, 460px")
-            links.append(
-                f'<a class="clip-play stills" {attrs} aria-label="View {n} production stills from {esc(title)}">'
-                f'{cover}<span class="clip-platform" aria-hidden="true">Stills</span></a>')
-        else:
-            links.append(f'<a hidden {attrs}></a>')
-    label = f"{n} production stills" if n > 1 else "Production still"
-    return f'<li class="clip" style="--ar: {ar}">{"".join(links)}<p class="clip-credit">{label}</p></li>'
-
-
 def tile(meta, group, alt, caption=""):
     """A tile in a justified row; its flex share follows its aspect ratio."""
     ratio = meta["w"] / meta["h"]
@@ -140,20 +122,22 @@ def tile(meta, group, alt, caption=""):
             f'{img_tag(meta, alt, "(max-width: 640px) 100vw, 50vw")}</a>{cap}</figure>')
 
 
-# Video clips. Nothing from the platform loads until a visitor presses play;
-# site.js then swaps in the official embed inside the lightbox.
+# Videos. Nothing from the platform loads until a visitor presses play;
+# site.js then swaps in the official player inside the lightbox.
 
-PLATFORM_NAMES = {"instagram": "Instagram", "youtube": "YouTube", "facebook": "Facebook", "x": "X"}
+PLATFORM_NAMES = {"instagram": "Instagram", "youtube": "YouTube", "vimeo": "Vimeo",
+                  "facebook": "Facebook", "x": "X"}
 FORMATS = {"9:16": "9 / 16", "4:5": "4 / 5", "1:1": "1 / 1", "16:9": "16 / 9"}
 
 
 def clip_source(url, platform=None):
-    """Return (platform, canonical URL, embed id, default format) for a clip URL."""
+    """Return (platform, canonical URL, embed id, default format) for a video URL."""
     url = url.strip()
-    host = re.sub(r"^www\.|^m\.", "", re.match(r"https?://([^/]+)", url).group(1).lower())
+    host = re.sub(r"^www\.|^m\.|^player\.", "", re.match(r"https?://([^/]+)", url).group(1).lower())
     platform = platform or {
         "instagram.com": "instagram", "youtube.com": "youtube", "youtu.be": "youtube",
-        "facebook.com": "facebook", "fb.watch": "facebook", "x.com": "x", "twitter.com": "x",
+        "vimeo.com": "vimeo", "facebook.com": "facebook", "fb.watch": "facebook",
+        "x.com": "x", "twitter.com": "x",
     }.get(host)
     if platform == "instagram":
         # Profile-style links (/user/reel/CODE/) and tracking params confuse embed.js.
@@ -168,62 +152,66 @@ def clip_source(url, platform=None):
         if not m:
             raise SystemExit(f"Can't read YouTube video id from {url}")
         return platform, url, m.group(1), "9:16" if "/shorts/" in url else "16:9"
+    if platform == "vimeo":
+        # vimeo.com/ID, vimeo.com/ID/HASH (unlisted) or player.vimeo.com/video/ID?h=HASH
+        m = re.search(r"vimeo\.com/(?:video/)?(\d+)(?:/([0-9a-f]+))?", url)
+        if not m:
+            raise SystemExit(f"Can't read Vimeo video id from {url}")
+        h = m.group(2) or (re.search(r"[?&]h=([0-9a-f]+)", url) or [None, None])[1]
+        return platform, url, m.group(1) + (f"?h={h}" if h else ""), "16:9"
     if platform in ("facebook", "x"):
         return platform, url.split("?")[0] if platform == "x" else url, "", \
             "9:16" if "/reel" in url else "16:9"
-    raise SystemExit(f"Unsupported clip platform for {url}")
+    raise SystemExit(f"Unsupported video platform for {url}")
 
 
-def load_clips():
-    path = ROOT / "content" / "clips.json"
-    if not path.exists():
-        return {}, {}
-    data = json.loads(path.read_text())
-    by_production = {}
-    for c in data.get("clips", []):
-        platform, url, embed_id, fmt = clip_source(c["url"], c.get("platform"))
-        c = {**c, "platform": platform, "url": url, "embed_id": embed_id,
-             "format": c.get("format") or fmt}
-        by_production.setdefault(c["production"], []).append(c)
+def load_videos():
+    """Real (non-placeholder) entries from content/videos.json, grouped and newest first."""
+    data = json.loads((ROOT / "content" / "videos.json").read_text())
+    groups = {}
+    for v in data.get("videos", []):
+        if v.get("placeholder"):
+            continue
+        platform, url, embed_id, fmt = clip_source(v["url"], v.get("platform"))
+        groups.setdefault(v["group"], []).append(
+            {**v, "platform": platform, "url": url, "embed_id": embed_id,
+             "format": v.get("format") or fmt})
+    for videos in groups.values():
+        videos.sort(key=lambda v: v.get("posted", ""), reverse=True)
+    return groups
 
-    for clips in by_production.values():
-        clips.sort(key=lambda c: c.get("posted", ""), reverse=True)
-    return by_production, data.get("productions", {})
 
-
-def clip_tile(c, group):
-    name = PLATFORM_NAMES[c["platform"]]
-    label_bits = [c.get("network"), "social clip for", c["production"]]
-    label = "Play " + " ".join(b for b in label_bits if b)
-    thumb_path = PHOTOS / c.get("thumbnail", "")
-    if c.get("thumbnail") and thumb_path.is_file():
-        meta = render_image(thumb_path.parent.relative_to(PHOTOS).as_posix(), thumb_path.name)
+def video_tile(v, group):
+    name = PLATFORM_NAMES[v["platform"]]
+    poster_path = PHOTOS / v.get("poster", "")
+    if v.get("poster") and poster_path.is_file():
+        meta = render_image(poster_path.parent.relative_to(PHOTOS).as_posix(), poster_path.name)
         thumb = img_tag(meta, "", "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw")
     else:
-        if c.get("thumbnail"):
-            print(f"  note: no thumbnail yet at photos/{c['thumbnail']}; showing a placeholder")
-        thumb = (f'<span class="clip-ph" aria-hidden="true"><span>{esc(c["production"])}</span>'
-                 f'<span>{esc(c.get("network", ""))}</span></span>')
-    caption = join(c["production"], c.get("network"))
+        if v.get("poster"):
+            print(f"  note: no poster yet at photos/{v['poster']}; showing a placeholder")
+        thumb = (f'<span class="clip-ph" aria-hidden="true"><span>{esc(v.get("show") or v["title"])}</span>'
+                 f'<span>{esc(v.get("network", ""))}</span></span>')
+    caption = join(v["title"], v.get("network"))
+    credit = v.get("credit") or join(v.get("role"), v.get("show"), v.get("network"))
     return (
-        f'<li class="clip" style="--ar: {FORMATS.get(c["format"], "9 / 16")}">'
-        f'<button type="button" class="clip-play" aria-label="{esc(label)}" '
-        f'data-group="{esc(group)}" data-platform="{c["platform"]}" data-platform-name="{name}" '
-        f'data-url="{esc(c["url"])}" data-embed-id="{esc(c["embed_id"])}" '
-        f'data-format="{esc(c["format"])}" data-caption="{esc(caption)}" data-credit="{esc(c.get("credit", ""))}">'
+        f'<li class="clip" style="--ar: {FORMATS.get(v["format"], "16 / 9")}">'
+        f'<button type="button" class="clip-play" aria-label="{esc("Play " + caption)}" '
+        f'data-group="{esc(group)}" data-platform="{v["platform"]}" data-platform-name="{name}" '
+        f'data-url="{esc(v["url"])}" data-embed-id="{esc(v["embed_id"])}" '
+        f'data-format="{esc(v["format"])}" data-caption="{esc(caption)}" data-credit="{esc(credit)}">'
         f'{thumb}<span class="play" aria-hidden="true"></span>'
         f'<span class="clip-platform" aria-hidden="true">{name}</span></button>'
-        f'<p class="clip-credit">{esc(c.get("credit", ""))}</p></li>')
+        f'<p class="clip-credit">{esc(credit)}</p></li>')
 
 
-def clip_card(title, sub, intro, clips, photos=""):
-    """A full-width production card with its clip grid (and stills, if any)."""
-    group = "clips-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-    tiles = "".join(clip_tile(c, group) for c in clips)
-    intro = f'<p class="feature-intro">{esc(intro)}</p>' if intro else ""
-    return (f'<li class="feature"><header><h3>{esc(title)}</h3>'
-            f'<p class="card-sub">{esc(sub)}</p></header>{intro}'
-            f'<ul class="clip-grid">{photos}{tiles}</ul></li>')
+def video_grid(videos, group, title=""):
+    """A grid of video tiles, or nothing at all when there are no real videos."""
+    if not videos:
+        return ""
+    heading = f'<h3 class="label">{esc(title)}</h3>' if title else ""
+    tiles = "".join(video_tile(v, group) for v in videos)
+    return f'<div class="video-block">{heading}<ul class="clip-grid video-grid">{tiles}</ul></div>'
 
 
 def build():
@@ -241,31 +229,24 @@ def build():
     if hero.get("focus"):  # which part of the frame stays in view when the hero is cropped
         hero_img = hero_img.replace("<img ", f'<img style="--focus: {esc(hero["focus"])}" ', 1)
 
+    # Link-preview image: a JPEG at the size social sites expect (some skip WebP).
+    OUT.mkdir(exist_ok=True)
+    with Image.open(PHOTOS / hero["folder"] / hero["file"]) as im:
+        fx, fy = (float(v.strip("%")) / 100 for v in hero.get("focus", "50% 50%").split())
+        ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), Image.LANCZOS,
+                     centering=(fx, fy)).save(OUT / "og.jpg", quality=85)
+
     strip = "".join(f"<li>{esc(n)}</li>" for n in site["credits_strip"])
 
-    clips_by_production, clip_meta = load_clips()
     cards = []
-    listed = set()
     for p in site["productions"]:
-        listed.add(p["title"])
         files = folder_files(p["folder"], p.get("order", [])) if p.get("folder") else []
+        if not files:  # e.g. a credit with no stills yet
+            continue
         title = p["title"] + (f" ({p['detail']})" if p.get("detail") else "")
         sub = join(p.get("network"), p.get("location"))
-        alt = join(title, p.get("network"))
-        clips = clips_by_production.get(p["title"])
-        if clips:
-            intro = p.get("clips_intro") or clip_meta.get(p["title"], {}).get("intro", "")
-            cards.append(clip_card(p["title"], sub, intro, clips,
-                                   stills_tile(p["folder"], files, p["title"], sub, alt,
-                                               FORMATS.get(clips[0]["format"], "4 / 5")) if files else ""))
-        elif files:
-            cards.append(card(p["folder"], files, p["title"], sub, alt, p.get("captions"),
-                              cover_class="top0" if p.get("cover_top") else ""))
-    for name, clips in clips_by_production.items():
-        if name not in listed:  # clip-only production that isn't in site.json yet
-            m = clip_meta.get(name, {})
-            cards.append(clip_card(name, join(m.get("network") or clips[0].get("network")),
-                                   m.get("intro", ""), clips))
+        cards.append(card(p["folder"], files, p["title"], sub, join(title, p.get("network")),
+                          p.get("captions"), cover_class="top0" if p.get("cover_top") else ""))
     pk = site["portraits"]
     cards.append(card(pk["folder"], folder_files(pk["folder"], pk.get("order", [])),
                       pk["title"], "Portrait sessions and key art", pk["title"],
@@ -294,7 +275,15 @@ def build():
         campaign = (f'<div class="campaign"><h3 class="label">{esc(cp["title"])}</h3>{intro}'
                     f'<div class="rows">{tiles}</div></div>')
 
+    services = "".join(
+        f'<li class="service"><h3>{esc(i["title"])}</h3><p>{esc(i["text"])}</p>'
+        f'<a href="{esc(i["link"])}">{esc(i["link_text"])}</a></li>'
+        for i in site["services"]["items"])
+
+    videos = load_videos()
     bts = site["bts"]
+    hosting = site["hosting"]
+    hosting_list = "".join(f"<li>{esc(i)}</li>" for i in hosting["list"])
     bts_tiles = "".join(tile(render_image(i["folder"], i["file"]), "bts", i["caption"], i["caption"])
                         for i in bts["images"])
 
@@ -319,18 +308,32 @@ def build():
     tpl = (ROOT / "templates" / "index.html").read_text()
     values = {
         "NAME": esc(site["name"]),
+        "PAGE_TITLE": esc(site["page_title"]),
         "TAGLINE": esc(site["tagline"]),
+        "HERO_SUB": esc(site["hero_sub"]),
         "DESCRIPTION": esc(site["description"]),
+        "SITE_URL": esc(site["site_url"]),
+        "SERVICES_TITLE": esc(site["services"]["title"]),
+        "SERVICES": services,
         "HERO_IMG": hero_img,
         "HERO_CAPTION": esc(hero["caption"]),
-        "OG_IMAGE": hero_meta["sources"][2][0],
+        "OG_IMAGE": f'{site["site_url"]}/og.jpg',
         "CREDITS_STRIP": strip,
         "WORK_INTRO": esc(site["work_intro"]),
         "CARDS": "".join(cards),
         "CAMPAIGN": campaign,
         "MORE_WORK": more,
+        "BTS_TITLE": esc(bts["title"]),
         "BTS_INTRO": esc(bts["intro"]),
+        "VIDEO_GRID": video_grid(videos.get("video"), "video"),
+        "SOCIAL_GRID": video_grid(videos.get("social"), "social", bts["social_title"]),
+        "BTS_STILLS_TITLE": esc(bts["stills_title"]),
         "BTS_TILES": bts_tiles,
+        "HOSTING_TITLE": esc(hosting["title"]),
+        "HOSTING_INTRO": esc(hosting["intro"]),
+        "HOSTING_GRID": video_grid(videos.get("hosting"), "hosting"),
+        "HOSTING_LIST_TITLE": esc(hosting["list_title"]),
+        "HOSTING_LIST": hosting_list,
         "NT_TEXT": esc(nt["text"]),
         "NT_GALLERY": nt_gallery,
         "ASSIGNMENT_INTRO": esc(a["intro"]),

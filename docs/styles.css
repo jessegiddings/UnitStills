@@ -48,6 +48,12 @@ ul { list-style: none; margin: 0; padding: 0; }
 .nav nav { display: flex; justify-content: space-between; flex: 1; gap: 12px; }
 .nav nav a { font: 500 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--soft); white-space: nowrap; padding: 6px 0; }
 .nav nav a:hover { color: var(--text); }
+/* Six links on a small phone: tighten so they all fit the row. */
+@media (max-width: 420px) {
+  .nav { padding-left: 12px; padding-right: 12px; }
+  .nav nav { gap: 6px; }
+  .nav nav a { font-size: 10.5px; letter-spacing: .06em; }
+}
 
 /* Hero */
 .hero { position: relative; height: 100svh; min-height: 480px; overflow: hidden; background: #000; }
@@ -67,6 +73,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .hero h1 { font: 400 clamp(52px, 13vw, 132px)/.92 var(--serif); letter-spacing: -.005em; }
 .hero-text p { font-size: 17px; color: var(--soft); margin: 14px 0 26px; max-width: 30ch; }
+.hero-text p:has(+ .hero-sub) { margin-bottom: 8px; }
+.hero-text .hero-sub { font-size: 14px; color: var(--muted); letter-spacing: .02em; max-width: 40ch; }
 .hero-caption { display: none; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -126,12 +134,19 @@ ul { list-style: none; margin: 0; padding: 0; }
 .tile img { width: 100%; }
 .tile figcaption { font-size: 12px; color: var(--muted); padding-top: 6px; }
 
-/* Production cards with video clips span the full Work grid */
-.cards { grid-auto-flow: dense; }
-.feature { grid-column: 1 / -1; padding: 20px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 12px 0; }
-.feature header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
-.feature h3 { font: 500 30px/1.1 var(--serif); }
-.feature-intro { color: var(--soft); margin: 10px 0 20px; max-width: 60ch; }
+/* What I do: three service cards linking to their sections */
+.services-section { padding-bottom: 64px; }
+.services { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.service { padding: 22px 0 6px; border-top: 1px solid var(--line); }
+.service h3 { font: 500 28px/1.1 var(--serif); }
+.service p { margin: 10px 0 14px; color: var(--soft); max-width: 44ch; }
+.service a { font: 500 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--muted); padding-bottom: 4px; }
+.service a:hover { border-color: var(--text); }
+
+/* Video section blocks: player grids, then the on-set stills */
+.video-block + .video-block { margin-top: 48px; }
+.video-block > .label { margin-bottom: 14px; }
+.anchor { position: relative; top: -56px; display: block; }
 
 /* Clip tiles: a local thumbnail and a play button; the platform loads on click */
 .clip-grid { display: grid; grid-template-columns: 1fr; gap: 20px 12px; }
@@ -207,8 +222,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   max-height: var(--h); margin: 0 auto; overflow-y: auto; overscroll-behavior: contain;
 }
 .lb-embed[hidden] { display: none; }
-.lb-embed[data-platform="youtube"] { position: relative; aspect-ratio: var(--ar); width: min(100% - 2 * var(--gutter), var(--h) * var(--ar)); overflow: hidden; }
-.lb-embed[data-platform="youtube"] iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lb-embed:is([data-platform="youtube"], [data-platform="vimeo"]) { position: relative; aspect-ratio: var(--ar); width: min(100% - 2 * var(--gutter), var(--h) * var(--ar)); overflow: hidden; }
+.lb-embed:is([data-platform="youtube"], [data-platform="vimeo"]) iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .lb-embed .instagram-media, .lb-embed .twitter-tweet { margin: 0 auto !important; min-width: 0 !important; max-width: 100% !important; }
 .lb-fallback { display: grid; justify-items: center; gap: 16px; margin: 0; padding: 48px 16px; color: var(--soft); text-align: center; }
 .lightbox button {
@@ -237,6 +252,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   .cards { grid-template-columns: 1fr 1fr; }
   .cards.small { grid-template-columns: repeat(3, 1fr); }
   .clip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .campaign .rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contact .actions { flex-direction: row; max-width: none; align-items: center; }
   .credits { columns: 2; column-gap: 48px; }
@@ -255,6 +271,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   .cards { grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .cards.small { grid-template-columns: repeat(3, 1fr); }
   .clip-grid { grid-template-columns: repeat(2, minmax(0, 460px)); gap: 28px 20px; }
+  .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .services-section { padding-bottom: 0; }
   .campaign .rows { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   .credits { columns: 3; }
   .contact h2 { font-size: 72px; }

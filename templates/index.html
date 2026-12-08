@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d">
-<title>{{NAME}} · Unit Stills &amp; BTS for Film and Television</title>
+<title>{{PAGE_TITLE}}</title>
 <meta name="description" content="{{DESCRIPTION}}">
-<meta property="og:title" content="{{NAME}}">
-<meta property="og:description" content="{{TAGLINE}}">
+<link rel="canonical" href="{{SITE_URL}}/">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:url" content="{{SITE_URL}}/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{PAGE_TITLE}}">
+<meta name="twitter:description" content="{{DESCRIPTION}}">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -22,7 +27,8 @@
   <a class="brand" href="#top">{{NAME}}</a>
   <nav aria-label="Sections">
     <a href="#work">Work</a>
-    <a href="#bts">BTS</a>
+    <a href="#video">Video</a>
+    <a href="#hosting">Hosting</a>
     <a href="#credits">Credits</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
@@ -36,12 +42,20 @@
   <div class="hero-text">
     <h1>{{NAME}}</h1>
     <p>{{TAGLINE}}</p>
+    <p class="hero-sub">{{HERO_SUB}}</p>
     <div class="actions">
       <a class="btn" href="#work">View work</a>
       <a class="btn ghost" href="#contact">Get in touch</a>
     </div>
   </div>
   <p class="hero-caption">{{HERO_CAPTION}}</p>
+</section>
+
+<section id="what-i-do" class="section services-section">
+  <div class="section-head">
+    <h2>{{SERVICES_TITLE}}</h2>
+  </div>
+  <ul class="services">{{SERVICES}}</ul>
 </section>
 
 <section class="strip" aria-label="Networks">
@@ -59,12 +73,30 @@
   {{MORE_WORK}}
 </section>
 
-<section id="bts" class="section">
+<section id="video" class="section">
+  <span id="bts" class="anchor" aria-hidden="true"></span>
   <div class="section-head">
-    <h2>BTS &amp; Social</h2>
+    <h2>{{BTS_TITLE}}</h2>
     <p>{{BTS_INTRO}}</p>
   </div>
-  <div class="rows">{{BTS_TILES}}</div>
+  {{VIDEO_GRID}}
+  {{SOCIAL_GRID}}
+  <div class="video-block">
+    <h3 class="label">{{BTS_STILLS_TITLE}}</h3>
+    <div class="rows">{{BTS_TILES}}</div>
+  </div>
+</section>
+
+<section id="hosting" class="section">
+  <div class="section-head">
+    <h2>{{HOSTING_TITLE}}</h2>
+    <p>{{HOSTING_INTRO}}</p>
+  </div>
+  {{HOSTING_GRID}}
+  <div class="recent">
+    <h3 class="label">{{HOSTING_LIST_TITLE}}</h3>
+    <ul>{{HOSTING_LIST}}</ul>
+  </div>
 </section>
 
 <section id="tests" class="section">

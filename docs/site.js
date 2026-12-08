@@ -50,6 +50,19 @@ const embedders = {
     return loaded;
   },
 
+  vimeo(slot, clip) {
+    // embedId is "ID" or "ID?h=HASH" for unlisted videos.
+    const [id, query] = clip.embedId.split("?");
+    const f = document.createElement("iframe");
+    f.src = `https://player.vimeo.com/video/${encodeURIComponent(id)}?${query ? query + "&" : ""}autoplay=1&dnt=1`;
+    f.title = clip.caption;
+    f.allow = "autoplay; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    const loaded = new Promise((resolve) => f.addEventListener("load", resolve, { once: true }));
+    slot.append(f);
+    return loaded;
+  },
+
   facebook(slot, clip) {
     if (!document.getElementById("fb-root")) {
       const root = document.createElement("div");

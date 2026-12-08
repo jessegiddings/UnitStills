@@ -1,0 +1,150 @@
+{
+  "_help": [
+    "One entry per video on the site. Videos stay on Vimeo, YouTube or Instagram; the page shows your local poster and loads the platform's player only when someone presses play.",
+    "group: video (BTS & EPK Video grid), social (Social cuts row in the same section) or hosting (Hosting grid).",
+    "placeholder: true entries are never shown. Replace the PLACEHOLDER values and delete the placeholder line to publish one. A grid with no real entries is left off the page entirely.",
+    "url: a Vimeo, YouTube or Instagram link. poster: a still you supply, relative to photos/ (e.g. video/alienist-epk.jpg).",
+    "format: 16:9 (default for Vimeo and YouTube), 9:16, 4:5 or 1:1. posted: optional YYYY-MM-DD, only used to sort newest first; never shown.",
+    "credit: optional line under the tile; if left out, the role, show and network are shown instead."
+  ],
+  "videos": [
+    {
+      "group": "video",
+      "placeholder": true,
+      "title": "PLACEHOLDER video video 1",
+      "show": "PLACEHOLDER show",
+      "network": "PLACEHOLDER network",
+      "role": "PLACEHOLDER e.g. BTS producer and shooter",
+      "url": "PLACEHOLDER https://vimeo.com/123456789 or https://www.youtube.com/watch?v=XXXXXXXXXXX",
+      "poster": "video/PLACEHOLDER-video-1.jpg",
+      "format": "16:9"
+    },
+    {
+      "group": "video",
+      "placeholder": true,
+      "title": "PLACEHOLDER video video 2",
+      "show": "PLACEHOLDER show",
+      "network": "PLACEHOLDER network",
+      "role": "PLACEHOLDER e.g. BTS producer and shooter",
+      "url": "PLACEHOLDER https://vimeo.com/123456789 or https://www.youtube.com/watch?v=XXXXXXXXXXX",
+      "poster": "video/PLACEHOLDER-video-2.jpg",
+      "format": "16:9"
+    },
+    {
+      "group": "video",
+      "placeholder": true,
+      "title": "PLACEHOLDER video video 3",
+      "show": "PLACEHOLDER show",
+      "network": "PLACEHOLDER network",
+      "role": "PLACEHOLDER e.g. BTS producer and shooter",
+      "url": "PLACEHOLDER https://vimeo.com/123456789 or https://www.youtube.com/watch?v=XXXXXXXXXXX",
+      "poster": "video/PLACEHOLDER-video-3.jpg",
+      "format": "16:9"
+    },
+    {
+      "group": "social",
+      "title": "Animal Kingdom social cut",
+      "show": "Animal Kingdom",
+      "network": "TNT",
+      "role": "On-set BTS footage",
+      "url": "https://www.instagram.com/p/Ch10ghcB3fn/",
+      "poster": "clips/animal-kingdom-01.jpg",
+      "format": "4:5",
+      "posted": "2022-08-29",
+      "credit": "TNT social, Animal Kingdom. Includes on-set BTS footage shot by Jesse Giddings. Edit by TNT."
+    },
+    {
+      "group": "social",
+      "title": "Animal Kingdom social cut",
+      "show": "Animal Kingdom",
+      "network": "TNT",
+      "role": "On-set BTS footage",
+      "url": "https://www.instagram.com/p/Bm1UgTRnRwe/",
+      "poster": "clips/animal-kingdom-02.jpg",
+      "format": "4:5",
+      "posted": "2018-08-23",
+      "credit": "TNT social, Animal Kingdom. Includes on-set BTS footage shot by Jesse Giddings. Edit by TNT."
+    },
+    {
+      "group": "social",
+      "title": "Animal Kingdom social cut",
+      "show": "Animal Kingdom",
+      "network": "TNT",
+      "role": "On-set BTS footage",
+      "url": "https://www.instagram.com/p/Bmtje3PnWTK/",
+      "poster": "clips/animal-kingdom-03.jpg",
+      "format": "4:5",
+      "posted": "2018-08-20",
+      "credit": "TNT social, Animal Kingdom. Includes on-set BTS footage shot by Jesse Giddings. Edit by TNT."
+    },
+    {
+      "group": "social",
+      "title": "Animal Kingdom social cut",
+      "show": "Animal Kingdom",
+      "network": "TNT",
+      "role": "On-set BTS footage",
+      "url": "https://www.instagram.com/p/BmMaz7in1ml/",
+      "poster": "clips/animal-kingdom-04.jpg",
+      "format": "4:5",
+      "posted": "2018-08-07",
+      "credit": "TNT social, Animal Kingdom. Includes on-set BTS footage shot by Jesse Giddings. Edit by TNT."
+    },
+    {
+      "group": "social",
+      "title": "Good Behavior social cut",
+      "show": "Good Behavior",
+      "network": "TNT",
+      "role": "On-set BTS footage",
+      "url": "https://www.instagram.com/p/BOK_HIIgaM3/",
+      "poster": "clips/good-behavior-01.jpg",
+      "format": "16:9",
+      "posted": "2016-12-18",
+      "credit": "TNT social, Good Behavior. Includes on-set BTS footage shot by Jesse Giddings. Edit by TNT."
+    },
+    {
+      "group": "social",
+      "title": "Miracle Workers social cut",
+      "show": "Miracle Workers",
+      "network": "TBS",
+      "role": "On-set BTS footage",
+      "url": "https://www.instagram.com/miracleworkerstbs/reel/CSXfdZdHzE8/",
+      "poster": "clips/miracle-workers-01.jpg",
+      "format": "4:5",
+      "posted": "2021-08-09",
+      "credit": "TBS social, Miracle Workers. Includes on-set BTS footage shot by Jesse Giddings. Edit by TBS."
+    },
+    {
+      "group": "hosting",
+      "placeholder": true,
+      "title": "PLACEHOLDER hosting video 1",
+      "show": "PLACEHOLDER show",
+      "network": "PLACEHOLDER network",
+      "role": "PLACEHOLDER e.g. Host, red carpet live stream",
+      "url": "PLACEHOLDER https://vimeo.com/123456789 or https://www.youtube.com/watch?v=XXXXXXXXXXX",
+      "poster": "video/PLACEHOLDER-hosting-1.jpg",
+      "format": "16:9"
+    },
+    {
+      "group": "hosting",
+      "placeholder": true,
+      "title": "PLACEHOLDER hosting video 2",
+      "show": "PLACEHOLDER show",
+      "network": "PLACEHOLDER network",
+      "role": "PLACEHOLDER e.g. Host, red carpet live stream",
+      "url": "PLACEHOLDER https://vimeo.com/123456789 or https://www.youtube.com/watch?v=XXXXXXXXXXX",
+      "poster": "video/PLACEHOLDER-hosting-2.jpg",
+      "format": "16:9"
+    },
+    {
+      "group": "hosting",
+      "placeholder": true,
+      "title": "PLACEHOLDER hosting video 3",
+      "show": "PLACEHOLDER show",
+      "network": "PLACEHOLDER network",
+      "role": "PLACEHOLDER e.g. Host, red carpet live stream",
+      "url": "PLACEHOLDER https://vimeo.com/123456789 or https://www.youtube.com/watch?v=XXXXXXXXXXX",
+      "poster": "video/PLACEHOLDER-hosting-3.jpg",
+      "format": "16:9"
+    }
+  ]
+}

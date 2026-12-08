@@ -1,7 +1,8 @@
 {
   "name": "Jesse Giddings",
-  "tagline": "Unit stills and behind-the-scenes content for film and television.",
-  "description": "Jesse Giddings is a unit stills and BTS photographer for film and television, shooting for FOX, The CW, ABC, CBS, NBC, TNT, TBS, truTV and HBO Max.",
+  "tagline": "Photographer, producer and on-camera host for film and television.",
+  "hero_sub": "Stills, BTS and EPK video, and hosting, from one hire.",
+  "description": "Jesse Giddings is a unit stills photographer, BTS and EPK video producer and on-camera host for film and television, working for FOX, The CW, ABC, CBS, NBC, TNT, TBS, truTV and HBO Max.",
   "email": "jessegiddings@gmail.com",
   "instagram": "jessegiddings",
   "hero": {
@@ -197,7 +198,7 @@
     "order": []
   },
   "bts": {
-    "intro": "I spent twelve years on the other side of the camera as a host at MuchMusic and E! News, so I know how to move around talent, publicists and a working set without slowing anyone down. On set I capture the stills, verticals and BTS moments that marketing and social teams actually need, delivered fast and organized for the edit.",
+    "intro": "I produce, shoot and deliver on-set content, sit-down cast interviews and social cuts, and I bring my own camera, lighting and audio.",
     "images": [
       {
         "folder": "bts",
@@ -219,7 +220,10 @@
         "file": "mog-bts-lighting-box.jpg",
         "caption": "Monsters of God · TNT, on set"
       }
-    ]
+    ],
+    "title": "BTS & EPK Video",
+    "social_title": "Social cuts",
+    "stills_title": "On set"
   },
   "network_tests": {
     "text": "Before a pilot shoots, networks need to see the cast in hair, makeup and wardrobe. I bring a full lighting setup to the stage or backlot, shoot the entire cast, and deliver edited, network-ready images fast. Recent: Single Parents (ABC).",
@@ -281,9 +285,9 @@
       }
     ]
   },
-  "about": "I'm a photographer and content creator based between Los Angeles and British Columbia. I've shot unit stills, BTS and social content on more than 30 productions for FOX, The CW, ABC, CBS, NBC, TNT, TBS, truTV and HBO Max, from 9-1-1, The Orville and New Girl to All American, The Alienist in Budapest and Snowpiercer in Vancouver. Before that I was a television host and producer, earning three Daytime Emmy nominations with E! News. I'm available for episodic, feature and campaign work in LA, Vancouver and on location.",
+  "about": "I'm a photographer, producer and on-camera host based between Los Angeles and British Columbia. I've shot unit stills, BTS and EPK content on more than 30 productions for FOX, The CW, ABC, CBS, NBC, TNT, TBS, truTV and HBO Max, from 9-1-1, The Orville and New Girl to The Alienist in Budapest and Snowpiercer in Vancouver. Before that I spent more than a decade as a national host at E! News and MuchMusic, earning three Daytime Emmy nominations. Today I interview cast on set and host junkets, red carpets and premieres. I'm available for episodic, feature and campaign work in LA, Vancouver and on location.",
   "contact": {
-    "heading": "Booking an upcoming production? Let's talk.",
+    "heading": "Booking stills, BTS, EPK or a host for an upcoming production? Let's talk.",
     "note": "Prints available on request."
   },
   "credits": [
@@ -465,6 +469,42 @@
         "caption": "New Girl · FOX",
         "alt": "New Girl social graphic: Hannah Simone against a blue wall, Final Season Premieres Tonight"
       }
+    ]
+  },
+  "site_url": "https://jessegiddings.com",
+  "page_title": "Jesse Giddings · Photographer, BTS/EPK Producer and On-Camera Host",
+  "services": {
+    "title": "What I do",
+    "items": [
+      {
+        "title": "Stills",
+        "text": "Unit stills, gallery and key art. Frames built for the campaign, from episodic sets to the poster.",
+        "link": "#work",
+        "link_text": "See the stills"
+      },
+      {
+        "title": "Video",
+        "text": "BTS and EPK video with my own camera, lighting and audio. Sit-down cast interviews and social cuts, delivered for the edit.",
+        "link": "#video",
+        "link_text": "See the video"
+      },
+      {
+        "title": "On camera",
+        "text": "On-set cast interviews, junkets, red carpets and premiere live streams, hosted by someone who knows the set.",
+        "link": "#hosting",
+        "link_text": "See the hosting"
+      }
+    ]
+  },
+  "hosting": {
+    "title": "Hosting",
+    "intro": "I spent more than a decade on camera as a national host at E! News and MuchMusic, earning three Daytime Emmy nominations with E! News. On set I interview cast for the network, then host the junket, the red carpet and the premiere live stream.",
+    "list_title": "What I host",
+    "list": [
+      "On-set cast interviews",
+      "Press junkets",
+      "Red carpets and premieres",
+      "Live streams"
     ]
   }
 }
