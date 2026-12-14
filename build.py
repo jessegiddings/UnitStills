@@ -350,6 +350,7 @@ def build():
         "CONTACT_NOTE": esc(site["contact"]["note"]),
         "EMAIL": esc(site["email"]),
         "INSTAGRAM": esc(site["instagram"]),
+        "JSON_LD": json_ld(site),
     }
     for key, val in values.items():
         tpl = tpl.replace("{{" + key + "}}", val)
@@ -358,7 +359,34 @@ def build():
     for asset in ("styles.css", "site.js"):
         shutil.copy(ROOT / "templates" / asset, OUT / asset)
     (OUT / ".nojekyll").touch()
+    url = site["site_url"]
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {url}/sitemap.xml\n")
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>{url}/</loc></url>\n</urlset>\n')
     print(f"Built {OUT / 'index.html'}")
+
+
+def json_ld(site):
+    """Structured data so search engines know who the page is about."""
+    url = site["site_url"]
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": site["name"],
+        "url": url + "/",
+        "email": "mailto:" + site["email"],
+        "jobTitle": ["Unit Stills Photographer", "BTS and EPK Video Producer", "On-Camera Host"],
+        "description": site["description"],
+        "knowsAbout": ["Unit stills photography", "Behind-the-scenes photography",
+                       "EPK video production", "Key art", "On-camera hosting",
+                       "Film and television"],
+        "image": url + "/og.jpg",
+        "sameAs": ["https://www.instagram.com/" + site["instagram"].lstrip("@") + "/"],
+    }
+    text = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{text}</script>'
 
 
 if __name__ == "__main__":
