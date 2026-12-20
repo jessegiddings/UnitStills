@@ -8,6 +8,7 @@ One-page portfolio for stills, BTS and EPK video, and on-camera hosting in film 
 |---|---|
 | `content/site.json` | All copy, captions, production order and credits |
 | `content/videos.json` | Every video on the site (Vimeo, YouTube, Instagram), for the BTS & EPK Video and Hosting sections |
+| `content/auto.json` | The automotive page at `/auto`: hero, intro, shoot groups (rows of one or two frames from `photos/auto/`), alt text, booking email |
 | `photos/<folder>/` | Original images, one folder per production |
 | `templates/` | Page template, styles and the lightbox script |
 | `build.py` | Resizes photos to web-sized WebP and writes the finished site |

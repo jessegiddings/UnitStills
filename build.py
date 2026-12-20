@@ -364,7 +364,9 @@ def build():
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>{url}/</loc></url>\n</urlset>\n')
+        f'  <url><loc>{url}/</loc></url>\n'
+        f'  <url><loc>{url}/auto</loc></url>\n</urlset>\n')
+    build_auto(site)
     print(f"Built {OUT / 'index.html'}")
 
 
@@ -387,6 +389,67 @@ def json_ld(site):
     }
     text = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/ld+json">{text}</script>'
+
+
+def rooted(markup):
+    """Point image paths at the site root, for pages that live below it."""
+    return re.sub(r'(?<=["\s,])img/', "/img/", markup)
+
+
+def build_auto(site):
+    """The automotive page at /auto, from content/auto.json and photos/auto/."""
+    a = json.loads((ROOT / "content" / "auto.json").read_text())
+    folder, url = a["folder"], site["site_url"] + a["path"]
+    out = OUT / a["path"].strip("/")
+    out.mkdir(parents=True, exist_ok=True)
+
+    hero = a["hero"]
+    hm = render_image(folder, hero["file"])
+    # On a portrait phone the landscape hero is cropped to fill the screen, so it
+    # is drawn much wider than the viewport; ask for a file that stays sharp.
+    hero_sizes = "(orientation: portrait) 160vh, 100vw"
+    hero_img = img_tag(hm, hero["alt"], hero_sizes, eager=True).replace(
+        "<img ", f'<img style="--focus: {esc(hero["focus"])}" ', 1)
+    preload = (f'<link rel="preload" as="image" href="/{hm["sources"][1][0]}" '
+               f'imagesrcset="{", ".join(f"/{s} {w}w" for s, w in hm["sources"])}" imagesizes="{hero_sizes}">')
+    with Image.open(PHOTOS / folder / hero["file"]) as im:
+        fx, fy = (float(v.strip("%")) / 100 for v in hero["focus"].split())
+        ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (1200, 630), Image.LANCZOS,
+                     centering=(fx, fy)).save(out / "og.jpg", quality=85)
+
+    intro = "".join(f"<p>{esc(t)}</p>" for t in a["intro"])
+    if a.get("credential"):
+        intro += f'<p class="auto-cred">{esc(a["credential"])}</p>'
+    intro += f'<p class="auto-host">{esc(a["host_line"])}</p>'
+
+    groups = []
+    for g in a["groups"]:
+        rows = []
+        for row in g["rows"]:
+            figs = []
+            for f in row:
+                meta = render_image(folder, f)
+                alt = a["alts"][f]
+                sizes = "100vw" if len(row) == 1 else "(max-width: 640px) 100vw, 50vw"
+                figs.append(
+                    f'<figure class="auto-shot" style="--r:{meta["w"] / meta["h"]:.4f}">'
+                    f'<a {lightbox_attrs(meta, "auto", alt, join(g["title"], alt))}>'
+                    f'{img_tag(meta, alt, sizes)}</a></figure>')
+            rows.append(f'<div class="auto-row{" two" if len(row) > 1 else ""}">{"".join(figs)}</div>')
+        groups.append(f'<section class="auto-group"><div class="auto-group-head"><h2>{esc(g["title"])}</h2>'
+                      f'<p>{esc(g["caption"])}</p></div>{"".join(rows)}</section>')
+
+    mailto = f'mailto:{a["email"]}?subject={a["subject"].replace(" ", "%20")}'
+    values = {
+        "TITLE": esc(a["title"]), "DESCRIPTION": esc(a["description"]), "URL": esc(url),
+        "OG_IMAGE": f"{url}/og.jpg", "NAME": esc(site["name"]), "HERO_PRELOAD": preload,
+        "HERO_IMG": rooted(hero_img), "INTRO": intro, "GROUPS": rooted("".join(groups)),
+        "MAILTO": esc(mailto), "INSTAGRAM": esc(a["instagram"]),
+    }
+    tpl = (ROOT / "templates" / "auto.html").read_text()
+    for key, val in values.items():
+        tpl = tpl.replace("{{" + key + "}}", val)
+    (out / "index.html").write_text(tpl)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,70 @@
+{
+  "title": "Jesse Giddings | Automotive Photography",
+  "description": "Land Rover Defender, Ford Bronco, Can-Am and McLaren shoots by LA photographer Jesse Giddings.",
+  "path": "/auto",
+  "folder": "auto",
+  "hero": {
+    "file": "defender-mud-wall.jpg",
+    "alt": "Land Rover Defender with a roof box punching through a wall of mud",
+    "focus": "40% 50%"
+  },
+  "intro": [
+    "I photograph vehicles doing what they were built for: mud, dust, switchbacks and the occasional valet stand.",
+    "Recent shoots with the Land Rover Defender, Ford Bronco, Can-Am Maverick and McLaren GT."
+  ],
+  "credential": "",
+  "host_line": "Before I picked up a camera full time, I spent a decade as a national TV host at E! News and MuchMusic, so directing drivers and talent on set comes naturally.",
+  "groups": [
+    {
+      "title": "Land Rover Defender",
+      "caption": "Mud, trail and a rooftop tent, shot for the way the Defender gets used.",
+      "rows": [
+        ["defender-badge-mud.jpg"],
+        ["defender-roof-tent.jpg", "defender-grass-rocks.jpg"],
+        ["defender-hood-mud.jpg"]
+      ]
+    },
+    {
+      "title": "Ford Bronco",
+      "caption": "Desert dust at full lock, with a driver who couldn't stop laughing.",
+      "rows": [
+        ["bronco-head-on.jpg"],
+        ["bronco-dust-turn.jpg", "bronco-rear-dust.jpg"]
+      ]
+    },
+    {
+      "title": "Can-Am Maverick",
+      "caption": "With Wilderness Collective, flat out on open desert trails.",
+      "rows": [
+        ["canam-side-dust.jpg"],
+        ["canam-jump.jpg", "canam-slope.jpg"],
+        ["canam-desert-pass.jpg"]
+      ]
+    },
+    {
+      "title": "McLaren GT",
+      "caption": "A grand tourer in the mountains, doors up.",
+      "rows": [
+        ["mclaren-driver-door.jpg", "mclaren-doors-up.jpg"]
+      ]
+    }
+  ],
+  "alts": {
+    "defender-badge-mud.jpg": "Mud-spattered Land Rover badge on a white Defender panel",
+    "defender-roof-tent.jpg": "Land Rover Defender with its rooftop tent open beside a dirt bike rider, rock formations behind",
+    "defender-grass-rocks.jpg": "Land Rover Defender with a roof box framed through tall grass below sandstone rocks",
+    "defender-hood-mud.jpg": "Mud running down the hood and DEFENDER lettering of a Land Rover Defender",
+    "bronco-head-on.jpg": "Yellow Ford Bronco charging head-on through a dusty desert turn",
+    "bronco-dust-turn.jpg": "Ford Bronco throwing a wall of dust on a desert hillside",
+    "bronco-rear-dust.jpg": "Ford Bronco seen from behind, kicking up dust toward the mountains",
+    "canam-side-dust.jpg": "Can-Am Maverick RS side-on at speed, trailing dust through pine scrub",
+    "canam-jump.jpg": "Can-Am Maverick airborne over a dirt track",
+    "canam-slope.jpg": "Can-Am Maverick RS sliding across a sunlit desert slope",
+    "canam-desert-pass.jpg": "Can-Am Maverick loaded with spare tires, crossing the desert",
+    "mclaren-driver-door.jpg": "Driver stepping out of a black McLaren GT with its door raised, mountains behind",
+    "mclaren-doors-up.jpg": "Black McLaren GT with both doors up on a dusty mountain overlook"
+  },
+  "email": "jessegiddings@gmail.com",
+  "subject": "Automotive shoot inquiry",
+  "instagram": "jessegiddings"
+}
